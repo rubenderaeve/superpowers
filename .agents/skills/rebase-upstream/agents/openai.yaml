@@ -1,0 +1,5 @@
+interface:
+  display_name: "Rebase Upstream"
+  short_description: "Rebase this fork onto upstream main"
+policy:
+  allow_implicit_invocation: false

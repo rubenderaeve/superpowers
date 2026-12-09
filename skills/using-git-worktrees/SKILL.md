@@ -1,6 +1,6 @@
 ---
 name: using-git-worktrees
-description: Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback
+description: Use when starting a new BricsCAD task, starting feature work that needs isolation, or before executing an implementation plan
 ---
 
 # Using Git Worktrees
@@ -12,6 +12,25 @@ Ensure work happens in an isolated workspace. Prefer your platform's native work
 **Core principle:** Detect existing isolation first. Then use native tools. Then fall back to git. Never fight the harness.
 
 **Announce at start:** "I'm using the using-git-worktrees skill to set up an isolated workspace."
+
+## BricsCAD: Reuse an Existing Checkout
+
+Follow this section instead of the generic steps below:
+
+1. If resuming a task, continue in its assigned checkout and skip selection.
+2. For a new task, check the user-specified checkout if there is one. Otherwise, run
+   `git worktree list` and look for checkouts whose current local branch matches
+   `main*`, such as `mainwa` or `mainwb`. Git's `locked` marker alone does not mean
+   the checkout is in use.
+3. Run `git -C <path> status --short --untracked-files=normal` and check whether the
+   checkout is active. Skip busy checkouts and those with tracked changes or unrecognized
+   untracked files. Leave confirmed build artifacts in place; they do not disqualify an
+   idle checkout. Prefer the current checkout if suitable, and an already configured one
+   when building. Report the selected path and branch, and create the task branch there
+   when needed. Use the BricsCAD build and test skills for any setup checks.
+4. If no suitable checkout is available, stop and ask. Create a new worktree only with
+   explicit approval in the current message, using `bricscad-new-worktree`. A request
+   for a branch, PR, or build does not grant that approval.
 
 ## Step 0: Detect Existing Isolation
 
